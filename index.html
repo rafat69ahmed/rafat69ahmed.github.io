@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rafat Ahmed — Lead Engineer, AI agents you can trust</title>
+  <title>Rafat Ahmed — Lead Software Engineer, AI agents you can trust</title>
   <meta name="description" content="Rafat Ahmed is a lead software engineer in Dhaka who ships AI agents people can trust (evals, guardrails and grounded answers) on ten years of solid backend work." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rafatahmed.xyz/" />
@@ -310,7 +310,8 @@
     .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
     /* Coral text needs more contrast on cream (WCAG AA) */
-    html:not(.dark) .text-coral-500 { color: #B5652A; }
+    html:not(.dark) .text-coral-500, html:not(.dark) .hover\:text-coral-500:hover { color: #9A5420; }
+    html:not(.dark) .text-mint-600 { color: #2F6B4A; }
 
     /* Reveal on scroll (only when JS is running) */
     .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 700ms ease, transform 700ms ease; }
@@ -346,8 +347,8 @@
     .term { background: #0F2422; color: #C8E6D0; border-radius: 1.1rem; border: 1px solid #1E433F;
             box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 22px 44px -20px rgba(15,36,34,.55); }
     html.dark .term { background: #0B1B19; border-color: #2E5C57; }
-    .term-line { opacity: 0; transform: translateX(-4px); transition: opacity 260ms ease, transform 260ms ease; white-space: pre-wrap; }
-    .term-line.on { opacity: 1; transform: none; }
+    .js .term-line { opacity: 0; transform: translateX(-4px); transition: opacity 260ms ease, transform 260ms ease; white-space: pre-wrap; }
+    .js .term-line.on { opacity: 1; transform: none; }
     .term .ok  { color: #83C49E; } .term .dim { color: #6F9C93; } .term .t-tool { color: #F7C29A; } .term .you { color: #FDFBF6; }
     .caret::after { content: '▍'; margin-left: 2px; color: #83C49E; animation: blink 1s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
@@ -358,9 +359,9 @@
     html.dark .role { background: #0F2422; color: #A8D5BA; border-color: #2E5C57; }
 
     /* Tilted cards that settle on hover */
-    .tilt-l { transform: rotate(-0.8deg); } .tilt-r { transform: rotate(0.8deg); }
-    .tilt-l, .tilt-r { transition: transform 300ms ease, box-shadow 300ms ease; }
-    .tilt-l:hover, .tilt-r:hover { transform: rotate(0) translateY(-4px); }
+    .tilt-l { rotate: -0.8deg; } .tilt-r { rotate: 0.8deg; }
+    .tilt-l, .tilt-r { transition: rotate 300ms ease, translate 300ms ease, opacity 700ms ease, transform 700ms ease; }
+    .tilt-l:hover, .tilt-r:hover { rotate: 0deg; translate: 0 -4px; }
 
     /* Skill shelf pills */
     .kit { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .9rem; border-radius: 999px; font-size: 14px; font-weight: 700;
@@ -386,7 +387,7 @@
     @media (min-width: 768px) { .lead-num { font-size: 3.75rem; } }
 
     /* Case studies */
-    .cs-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #B5652A; margin-bottom: .9rem; }
+    .cs-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #9A5420; margin-bottom: .9rem; }
     html.dark .cs-label { color: #F4A261; }
     .cs-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; font-size: 15px; line-height: 1.55; }
     .cs-list li { position: relative; padding-left: 1.1rem; }
@@ -436,7 +437,7 @@
       .guard-table, .guard-table tbody, .guard-table tr, .guard-table td { display: block; width: 100%; }
       .guard-table tr { padding: .75rem 0; }
       .guard-table td { padding: .15rem 0 !important; }
-      .guard-table td[data-label]:not(:first-child)::before { content: attr(data-label) ': '; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #4F9C70; }
+      .guard-table td[data-label]:not(:first-child)::before { content: attr(data-label) ': '; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #2F6B4A; }
     }
     /* Keep the floating button off body text at the end of the page */
     @media (max-width: 767px) { #contact { padding-bottom: 6rem; } }
@@ -901,8 +902,8 @@
 
 
         <!-- Case study 01: Fleetworthy assistant -->
-        <article class="card p-6 md:p-9 reveal" id="case-fleet"><div class="flex flex-wrap items-center gap-2"><span class="role">Case study 01</span><span class="role">Client · Fleetworthy</span><span class="text-xs font-semibold text-teal-700/70 dark:text-mint-200/70">Apr 2026 – now · LangGraph · Databricks · Claude · MLflow</span></div><h3 class="mt-4 text-[1.7rem] md:text-[2.35rem] font-extrabold tracking-tight text-teal-800 dark:text-mint-100 leading-[1.12] max-w-3xl">An AI assistant that may say &ldquo;I don't know&rdquo;, but not be wrong.</h3><ul class="cs-stats"><li><span class="cs-num">2</span><span class="block text-[13px] leading-snug mt-1">portals live on the wayfinding pipeline, refreshed hourly</span></li><li><span class="cs-num">43</span><span class="block text-[13px] leading-snug mt-1">eval cases I wrote, gating CI</span></li><li><span class="cs-num">0→40%</span><span class="block text-[13px] leading-snug mt-1">pass rate on the hardest date case after one fix</span></li><li><span class="cs-num">5</span><span class="block text-[13px] leading-snug mt-1">answer checks that strip, replace, withhold or measure instead of guessing</span></li></ul><p class="mt-4 text-[16px] max-w-3xl">Fleetworthy's in-portal assistant answers fleet toll, violation and safety questions for customers. A wrong figure or a made-up portal step costs the client trust and support tickets. I built the pipeline that tells the agent how the portal is laid out, the guards that check its answers before they reach a customer, and the eval suites that gate every change.</p><div class="mt-8 max-w-3xl">
-            <div class="term p-5 md:p-6 font-mono text-[11px] sm:text-[12.5px] md:text-[13.5px] leading-relaxed" id="agentTrace" aria-label="Simplified agent trace showing tool calls and answer checks">
+        <article class="card p-6 md:p-9 reveal" id="case-fleet"><div class="flex flex-wrap items-center gap-2"><span class="role">Case study 01</span><span class="role">Client · Fleetworthy</span><span class="text-xs font-semibold text-teal-700/70 dark:text-mint-200/70">Apr 2026 – now · LangGraph · Databricks · Claude · MLflow</span></div><h3 class="mt-4 text-[1.7rem] md:text-[2.35rem] font-extrabold tracking-tight text-teal-800 dark:text-mint-100 leading-[1.12] max-w-3xl">An AI assistant that may say &ldquo;I don't know&rdquo;, but not be wrong.</h3><ul class="cs-stats"><li><span class="cs-num">2</span><span class="block text-[13px] leading-snug mt-1">portals live on the wayfinding pipeline, refreshed hourly</span></li><li><span class="cs-num">43</span><span class="block text-[13px] leading-snug mt-1">eval cases I wrote, gating CI</span></li><li><span class="cs-num">3</span><span class="block text-[13px] leading-snug mt-1">eval suites gating every change: escalation, contract, dates</span></li><li><span class="cs-num">5</span><span class="block text-[13px] leading-snug mt-1">answer checks that strip, replace, withhold or measure instead of guessing</span></li></ul><p class="mt-4 text-[16px] max-w-3xl">Fleetworthy's in-portal assistant answers fleet toll, violation and safety questions for customers. A wrong figure or a made-up portal step costs the client trust and support tickets. I built the pipeline that tells the agent how the portal is laid out, the answer checks that run before a reply reaches a customer, and the eval suites that gate every change.</p><div class="mt-8 max-w-3xl">
+            <div class="term p-5 md:p-6 font-mono text-[11px] sm:text-[12.5px] md:text-[13.5px] leading-relaxed" id="agentTrace" role="figure" aria-label="Simplified agent trace showing tool calls and answer checks">
               <div class="flex items-center gap-1.5 mb-4" aria-hidden="true">
                 <span class="w-3 h-3 rounded-full bg-coral-400"></span><span class="w-3 h-3 rounded-full bg-[#F7C29A]"></span><span class="w-3 h-3 rounded-full bg-mint-400"></span>
                 <span class="ml-3 text-[11px] dim">agent trace · simplified example</span>
@@ -1441,6 +1442,7 @@
     })();
 
     // ----- Reveal on scroll, stat count-up, agent trace -----
+    window.__revealReady = true;
     (function () {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const fmt = n => n.toLocaleString('en-US');
@@ -1489,6 +1491,14 @@
         btn.style.visibility = (small.matches && e.isIntersecting) ? 'hidden' : '';
       }, { threshold: 0.05 }).observe(contact);
     })();
+  </script>
+  <!-- Failsafe: if any script above failed, show everything rather than leave it hidden -->
+  <script>
+    setTimeout(function () {
+      if (window.__revealReady) return;
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      document.querySelectorAll('.term-line').forEach(function (el) { el.classList.add('on'); });
+    }, 1200);
   </script>
 </body>
 </html>
