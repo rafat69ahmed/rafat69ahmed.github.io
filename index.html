@@ -3,8 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello, I'm Rafat — Lead Software Engineer</title>
-  <meta name="description" content="A friendly little corner of the web for Rafat Ahmed — Lead Software Engineer building scalable, intuitive web things." />
+  <title>Rafat Ahmed — Lead Engineer, AI agents you can trust</title>
+  <meta name="description" content="Rafat Ahmed is a lead software engineer in Dhaka who ships AI agents people can trust (evals, guardrails and grounded answers) on ten years of solid backend work." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rafatahmed.xyz/" />
+  <meta property="og:title" content="Rafat Ahmed — I build AI agents, and the evals that keep them honest" />
+  <meta property="og:description" content="Lead Software Engineer at TechJays. LLM agents with guardrails, evals and grounded answers, on ten years of backend." />
+  <meta property="og:image" content="https://rafatahmed.xyz/assets/images/profile.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F2422" media="(prefers-color-scheme: dark)" />
+
+  <!-- Set theme + JS flag before first paint (no light flash for dark-mode visitors) -->
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches) d.classList.add('dark');
+    })();
+  </script>
 
   <link rel="icon" href="../../../assets/images/favicon.ico" type="image/x-icon" />
 
@@ -289,6 +306,141 @@
     ::selection { background: #A8D5BA; color: #15302F; }
     html.dark ::selection { background: #4F9C70; color: #FDFBF6; }
 
+    /* ---------- Redesign additions ---------- */
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* Coral text needs more contrast on cream (WCAG AA) */
+    html:not(.dark) .text-coral-500 { color: #B5652A; }
+
+    /* Reveal on scroll (only when JS is running) */
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 700ms ease, transform 700ms ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .reveal-d1 { transition-delay: 90ms; } .js .reveal-d2 { transition-delay: 180ms; } .js .reveal-d3 { transition-delay: 270ms; }
+
+    /* Hand-drawn underline that draws itself */
+    .scribble path { stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1100ms 500ms cubic-bezier(.65,.05,.36,1) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    /* Living landscape */
+    @media (prefers-reduced-motion: no-preference) {
+      .drift   { animation: drift 28s ease-in-out infinite alternate; }
+      .drift-2 { animation: drift 36s ease-in-out infinite alternate-reverse; }
+      .sway    { transform-box: fill-box; transform-origin: top center; animation: sway 3.2s ease-in-out infinite alternate; }
+      .sway:nth-child(2n) { animation-delay: -1.4s; }
+      .twinkle { animation: twinkle 3s ease-in-out infinite; }
+      .twinkle:nth-child(2n) { animation-delay: -1.2s; } .twinkle:nth-child(3n) { animation-delay: -2.1s; }
+      .bird    { animation: bird 22s linear infinite; }
+      .float   { animation: floaty 6s ease-in-out infinite; }
+    }
+    @keyframes drift   { to { transform: translateX(46px); } }
+    @keyframes sway    { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+    @keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+    @keyframes bird    { 0% { transform: translate(-60px, 6px); } 50% { transform: translate(60px, -6px); } 100% { transform: translate(-60px, 6px); } }
+    @keyframes floaty  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    /* Stat number */
+    .stat-num { font-family: 'Caveat', cursive; font-size: 2.75rem; line-height: 1; color: #4F9C70; }
+    html.dark .stat-num { color: #A8D5BA; }
+
+    /* Agent trace terminal */
+    .term { background: #0F2422; color: #C8E6D0; border-radius: 1.1rem; border: 1px solid #1E433F;
+            box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 22px 44px -20px rgba(15,36,34,.55); }
+    html.dark .term { background: #0B1B19; border-color: #2E5C57; }
+    .term-line { opacity: 0; transform: translateX(-4px); transition: opacity 260ms ease, transform 260ms ease; white-space: pre-wrap; }
+    .term-line.on { opacity: 1; transform: none; }
+    .term .ok  { color: #83C49E; } .term .dim { color: #6F9C93; } .term .t-tool { color: #F7C29A; } .term .you { color: #FDFBF6; }
+    .caret::after { content: '▍'; margin-left: 2px; color: #83C49E; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Role badge on project cards */
+    .role { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: .2rem .55rem; border-radius: 999px;
+            background: #FBF7F0; color: #3B7D58; border: 1px dashed #A8D5BA; }
+    html.dark .role { background: #0F2422; color: #A8D5BA; border-color: #2E5C57; }
+
+    /* Tilted cards that settle on hover */
+    .tilt-l { transform: rotate(-0.8deg); } .tilt-r { transform: rotate(0.8deg); }
+    .tilt-l, .tilt-r { transition: transform 300ms ease, box-shadow 300ms ease; }
+    .tilt-l:hover, .tilt-r:hover { transform: rotate(0) translateY(-4px); }
+
+    /* Skill shelf pills */
+    .kit { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .9rem; border-radius: 999px; font-size: 14px; font-weight: 700;
+            background: #FDFBF6; color: #214847; border: 1px solid #E5F2E9; transition: transform 200ms ease, border-color 200ms ease; }
+    .kit:hover { transform: translateY(-2px); border-color: #A8D5BA; }
+    .kit i { color: #4F9C70; font-size: 16px; width: 18px; text-align: center; }
+    html.dark .kit { background: #163230; color: #E5F2E9; border-color: #1E433F; }
+    html.dark .kit i { color: #A8D5BA; }
+    .shelf-ai { background: linear-gradient(135deg, #E5F2E9, #FDFBF6); border: 1px solid #C8E6D0; }
+    html.dark .shelf-ai { background: linear-gradient(135deg, #1E433F, #163230); border-color: #2E5C57; }
+
+    /* Collapsible older roles */
+    details.role-old > summary { list-style: none; cursor: pointer; }
+    details.role-old > summary::-webkit-details-marker { display: none; }
+    details.role-old .chev { transition: transform 250ms ease; }
+    details.role-old[open] .chev { transform: rotate(180deg); }
+
+    /* Lead stats */
+    .lead-stat { position: relative; padding-left: 1rem; border-left: 3px solid #F4A261; }
+    .lead-num { display: block; font-family: 'Nunito', system-ui, sans-serif; font-weight: 800; font-size: 3.25rem; line-height: .95;
+                letter-spacing: -0.04em; color: #214847; font-variant-numeric: tabular-nums; }
+    html.dark .lead-num { color: #E5F2E9; }
+    @media (min-width: 768px) { .lead-num { font-size: 3.75rem; } }
+
+    /* Case studies */
+    .cs-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #B5652A; margin-bottom: .9rem; }
+    html.dark .cs-label { color: #F4A261; }
+    .cs-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; font-size: 15px; line-height: 1.55; }
+    .cs-list li { position: relative; padding-left: 1.1rem; }
+    .cs-list li::before { content: ''; position: absolute; left: 0; top: .62em; width: .45rem; height: .45rem; border-radius: 999px; background: #83C49E; }
+    .cs-num { display: block; font-weight: 800; font-size: 2rem; line-height: 1; letter-spacing: -0.03em; color: #214847; }
+    html.dark .cs-num { color: #E5F2E9; }
+    .flow { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: .55rem; }
+    .flow::before { content: ''; position: absolute; left: 21px; top: 14px; bottom: 14px; border-left: 2px dashed #A8D5BA; }
+    html.dark .flow::before { border-color: #2E5C57; }
+    .flow-step { position: relative; padding: .55rem .8rem .6rem 2.9rem; border-radius: .9rem; background: #FBF7F0; border: 1px solid #E5F2E9; }
+    html.dark .flow-step { background: #0F2422; border-color: #1E433F; }
+    .flow-n { position: absolute; left: .45rem; top: .55rem; width: 1.6rem; height: 1.6rem; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+              font-size: 10.5px; font-weight: 800; background: #2C5F5D; color: #FBF7F0; }
+    html.dark .flow-n { background: #6FB389; color: #0F2422; }
+
+    /* ---------- Round-2 polish ---------- */
+    html { scroll-padding-top: 96px; }
+    /* Dark cards lift off the page */
+    html.dark .card { background: #183A36; border-color: rgba(255,255,255,.06); }
+    html.dark .flow-step { background: #12302C; border-color: rgba(255,255,255,.07); }
+    /* Case-study headline numbers */
+    .cs-stats { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.1rem 1.5rem; }
+    @media (min-width: 768px) { .cs-stats { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    .cs-stats li { padding-left: .85rem; border-left: 3px solid #F4A261; }
+    .cs-stats .cs-num { font-size: 2.1rem; font-variant-numeric: tabular-nums; }
+    @media (min-width: 768px) { .cs-stats .cs-num { font-size: 2.5rem; } }
+    /* Read-more */
+    .case-more > summary { list-style: none; } .case-more > summary::-webkit-details-marker { display: none; }
+    .case-more-btn { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; cursor: pointer; padding: .95rem 1.2rem; border-radius: 1rem;
+                     font-weight: 800; color: #214847; background: #E5F2E9; border: 1px solid #C8E6D0; transition: background-color 200ms ease, transform 200ms ease; }
+    .case-more-btn:hover { background: #C8E6D0; transform: translateY(-1px); }
+    .case-more-btn .chev { margin-left: auto; transition: transform 250ms ease; }
+    .case-more[open] .case-more-btn .chev { transform: rotate(180deg); }
+    .case-more[open] .case-more-btn { margin-bottom: .5rem; }
+    html.dark .case-more-btn { color: #E5F2E9; background: #12302C; border-color: #2E5C57; }
+    html.dark .case-more-btn:hover { background: #1E433F; }
+    @media (prefers-reduced-motion: no-preference) { .case-more[open] .case-body { animation: caseIn 380ms ease; } }
+    @keyframes caseIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    /* Terminal on phones: no mid-token wrapping; scroll sideways with a fade hint */
+    @media (max-width: 639px) {
+      .term { overflow-x: auto; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+      .term-line { white-space: pre; padding-right: 2.5rem; }
+    }
+    /* Guard table -> stacked cards on phones */
+    @media (max-width: 767px) {
+      .guard-table thead { display: none; }
+      .guard-table, .guard-table tbody, .guard-table tr, .guard-table td { display: block; width: 100%; }
+      .guard-table tr { padding: .75rem 0; }
+      .guard-table td { padding: .15rem 0 !important; }
+      .guard-table td[data-label]:not(:first-child)::before { content: attr(data-label) ': '; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #4F9C70; }
+    }
+    /* Keep the floating button off body text at the end of the page */
+    @media (max-width: 767px) { #contact { padding-bottom: 6rem; } }
+
     /* Section spacing helpers */
     .section { padding-top: 5rem; padding-bottom: 5rem; }
     @media (min-width: 768px) { .section { padding-top: 6rem; padding-bottom: 6rem; } }
@@ -313,10 +465,10 @@
 
       <!-- Desktop nav -->
       <nav class="hidden md:flex items-center gap-7" aria-label="Main">
-        <a href="#about"    class="nav-link">Hello.</a>
-        <a href="#work"     class="nav-link">What I do.</a>
-        <a href="#projects" class="nav-link">Things I built.</a>
-        <a href="#skills"   class="nav-link">Tools I love.</a>
+        <a href="#about"    class="nav-link">About.</a>
+        <a href="#work"     class="nav-link">Work.</a>
+        <a href="#projects" class="nav-link">Projects.</a>
+        <a href="#skills"   class="nav-link">Toolkit.</a>
         <a href="#contact"  class="nav-link">Let's chat.</a>
       </nav>
 
@@ -350,10 +502,10 @@
     <!-- Mobile menu panel -->
     <div id="mobileMenu" hidden class="menu-panel md:hidden bg-cream-50 dark:bg-forest-800 border-t border-mint-100 dark:border-forest-700">
       <nav class="px-5 py-4 flex flex-col gap-1" aria-label="Mobile">
-        <a href="#about"    class="px-3 py-3 rounded-xl hover:bg-mint-100 dark:hover:bg-forest-700 font-semibold">Hello.</a>
-        <a href="#work"     class="px-3 py-3 rounded-xl hover:bg-mint-100 dark:hover:bg-forest-700 font-semibold">What I do.</a>
-        <a href="#projects" class="px-3 py-3 rounded-xl hover:bg-mint-100 dark:hover:bg-forest-700 font-semibold">Things I built.</a>
-        <a href="#skills"   class="px-3 py-3 rounded-xl hover:bg-mint-100 dark:hover:bg-forest-700 font-semibold">Tools I love.</a>
+        <a href="#about"    class="px-3 py-3 rounded-xl hover:bg-mint-100 dark:hover:bg-forest-700 font-semibold">About.</a>
+        <a href="#work"     class="px-3 py-3 rounded-xl hover:bg-mint-100 dark:hover:bg-forest-700 font-semibold">Work.</a>
+        <a href="#projects" class="px-3 py-3 rounded-xl hover:bg-mint-100 dark:hover:bg-forest-700 font-semibold">Projects.</a>
+        <a href="#skills"   class="px-3 py-3 rounded-xl hover:bg-mint-100 dark:hover:bg-forest-700 font-semibold">Toolkit.</a>
         <a href="#contact"  class="px-3 py-3 rounded-xl hover:bg-mint-100 dark:hover:bg-forest-700 font-semibold">Let's chat.</a>
       </nav>
     </div>
@@ -363,38 +515,50 @@
 
     <!-- ========== HERO ========== -->
     <section id="home" class="relative overflow-hidden">
-      <div class="max-w-prose mx-auto px-5 md:px-6 pt-12 md:pt-20 pb-0 text-center">
-        <p class="font-script text-3xl md:text-4xl text-mint-600 dark:text-mint-300">Hello, friend.</p>
-        <h1 class="mt-1 font-script text-6xl md:text-7xl text-teal-700 dark:text-mint-200 leading-none">I'm Rafat.</h1>
-        <p class="mt-5 text-lg md:text-xl text-teal-700/90 dark:text-mint-100/90 max-w-prose mx-auto">
-          Lead Software Engineer with a soft spot for microservices and AI-powered systems,
-          building scalable, functional, and friendly web things from
-          <span class="font-script text-2xl text-coral-500">Dhaka, Bangladesh.</span>
+      <div class="max-w-2xl mx-auto px-5 md:px-6 pt-8 md:pt-10 pb-0 text-center">
+        <p class="font-script text-3xl md:text-4xl text-mint-600 dark:text-mint-300 reveal">Hi, I'm Rafat.</p>
+        <h1 class="mt-2 font-script text-[2.7rem] sm:text-6xl md:text-[4.25rem] text-teal-700 dark:text-mint-200 leading-[0.95] reveal reveal-d1">
+          I build AI agents, and the evals that keep them
+          <span class="relative inline-block whitespace-nowrap">honest.
+            <svg class="scribble absolute left-0 -bottom-2 md:-bottom-3 w-full h-4 md:h-5" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4,13 C 50,4 110,18 160,9 S 210,8 216,11" stroke="#F4A261" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-teal-700/90 dark:text-mint-100/90 max-w-prose mx-auto reveal reveal-d2">
+          Lead Software Engineer at <strong class="text-teal-800 dark:text-mint-100">TechJays</strong>. I ship LLM agents with the
+          guardrails and grounded answers that make them safe to rely on, on top of ten years of backend I'd happily
+          put my name on. From <span class="font-script text-2xl text-coral-500">Dhaka, Bangladesh.</span>
         </p>
 
-        <!-- Status badge -->
-        <div class="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-mint-100 dark:bg-forest-800 border border-mint-200 dark:border-forest-700">
-          <span class="pulse-dot inline-block w-2.5 h-2.5 rounded-full bg-mint-500"></span>
-          <span class="text-sm font-semibold text-teal-700 dark:text-mint-200">Available for new opportunities</span>
+        <!-- Now line -->
+        <div class="mt-6 inline-flex items-start gap-3 text-left px-4 py-3 rounded-2xl bg-mint-100/70 dark:bg-forest-800 border border-mint-200 dark:border-forest-700 max-w-xl reveal reveal-d3">
+          <span class="pulse-dot mt-2 inline-block w-2.5 h-2.5 rounded-full bg-mint-500 shrink-0"></span>
+          <span class="text-[15px] text-teal-700 dark:text-mint-200">
+            <span class="font-bold">Right now:</span> teaching a fleet-compliance AI assistant its way around two live portals,
+            and building AI inbox triage for founders.
+            <a href="../../../assets/documents/rafat_ahmed_cv.pdf" download class="ml-1 font-bold underline decoration-coral-400 decoration-2 underline-offset-4 hover:text-coral-500 whitespace-nowrap">CV ↓</a>
+          </span>
         </div>
 
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <a href="#contact" class="btn btn-primary">
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3 reveal reveal-d3">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+            See the AI work
+          </a>
+          <a href="#contact" class="btn btn-secondary">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg>
             Say hello
           </a>
-          <a href="../../../assets/documents/rafat_ahmed_cv.pdf" download class="btn btn-secondary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Grab my CV
-          </a>
         </div>
+
       </div>
 
       <!-- Hero illustration: rolling hills + sun + clouds + flag-pennants + centered avatar -->
-      <div class="relative mt-12 md:mt-16">
+      <div class="relative mt-8 md:mt-10">
         <!-- Avatar centered on the horizon line -->
         <div class="relative z-20 flex justify-center -mb-12 md:-mb-16">
-          <div class="avatar-ring rounded-full overflow-hidden w-32 h-32 md:w-40 md:h-40 bg-cream-100">
+          <div class="avatar-ring float rounded-full overflow-hidden w-32 h-32 md:w-40 md:h-40 bg-cream-100">
             <img src="../../../assets/images/profile.jpg"
                  alt="Portrait of Rafat Ahmed smiling"
                  width="160" height="160"
@@ -402,7 +566,7 @@
           </div>
         </div>
 
-        <svg viewBox="0 0 1200 360" class="w-full h-[260px] md:h-[360px] block" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 1200 360" class="w-full h-[220px] md:h-[300px] block" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%"   stop-color="#FBF7F0"/>
@@ -410,7 +574,7 @@
             </linearGradient>
             <linearGradient id="skyDark" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%"   stop-color="#0F2422"/>
-              <stop offset="100%" stop-color="#163230"/>
+              <stop offset="100%" stop-color="#0F2422"/>
             </linearGradient>
           </defs>
 
@@ -418,18 +582,35 @@
           <rect class="block dark:hidden" width="1200" height="360" fill="url(#sky)"/>
           <rect class="hidden dark:block" width="1200" height="360" fill="url(#skyDark)"/>
 
-          <!-- sun -->
-          <circle cx="980" cy="105" r="40" fill="#F4A261" opacity="0.85"/>
-          <circle cx="980" cy="105" r="56" fill="#F4A261" opacity="0.18"/>
+          <!-- sun (light) -->
+          <g class="dark:hidden" transform="translate(0,70)">
+            <circle cx="980" cy="105" r="40" fill="#F4A261" opacity="0.85"/>
+            <circle cx="980" cy="105" r="56" fill="#F4A261" opacity="0.18"/>
+          </g>
+          <!-- moon + stars (dark) -->
+          <g class="hidden dark:block" transform="translate(0,70)">
+            <circle cx="980" cy="100" r="34" fill="#F5EFE3" opacity="0.95"/>
+            <circle cx="996" cy="88" r="30" fill="#0F2422"/>
+            <g fill="#F5EFE3">
+              <circle class="twinkle" cx="120" cy="60" r="1.8"/><circle class="twinkle" cx="300" cy="40" r="1.4"/>
+              <circle class="twinkle" cx="430" cy="110" r="1.6"/><circle class="twinkle" cx="560" cy="30" r="1.2"/>
+              <circle class="twinkle" cx="720" cy="95" r="1.8"/><circle class="twinkle" cx="840" cy="45" r="1.3"/>
+              <circle class="twinkle" cx="1110" cy="70" r="1.6"/><circle class="twinkle" cx="40" cy="130" r="1.2"/>
+            </g>
+          </g>
 
           <!-- clouds -->
-          <g fill="#FDFBF6" class="dark:opacity-30">
-            <ellipse cx="220" cy="80"  rx="38" ry="14"/>
-            <ellipse cx="250" cy="70"  rx="28" ry="12"/>
-            <ellipse cx="190" cy="72"  rx="22" ry="10"/>
-            <ellipse cx="640" cy="55"  rx="32" ry="12"/>
-            <ellipse cx="670" cy="48"  rx="22" ry="10"/>
-            <ellipse cx="610" cy="50"  rx="18" ry="8"/>
+          <g fill="#FDFBF6" class="dark:hidden" transform="translate(0,60)">
+            <g class="drift">
+              <ellipse cx="220" cy="80"  rx="38" ry="14"/>
+              <ellipse cx="250" cy="70"  rx="28" ry="12"/>
+              <ellipse cx="190" cy="72"  rx="22" ry="10"/>
+            </g>
+            <g class="drift-2">
+              <ellipse cx="640" cy="55"  rx="32" ry="12"/>
+              <ellipse cx="670" cy="48"  rx="22" ry="10"/>
+              <ellipse cx="610" cy="50"  rx="18" ry="8"/>
+            </g>
           </g>
 
           <!-- back hill -->
@@ -453,21 +634,21 @@
           <!-- tiny pennant flags on a string (left hill) -->
           <g>
             <path d="M120,238 C 180,225 240,235 300,228" stroke="#2C5F5D" stroke-width="1.2" fill="none" class="dark:stroke-mint-200"/>
-            <polygon points="150,232 150,246 160,239" fill="#F4A261"/>
-            <polygon points="180,229 180,243 190,236" fill="#6FB389"/>
-            <polygon points="210,231 210,245 220,238" fill="#F4A261"/>
-            <polygon points="240,230 240,244 250,237" fill="#A8D5BA"/>
-            <polygon points="270,229 270,243 280,236" fill="#F4A261"/>
+            <polygon class="sway" points="150,232 150,246 160,239" fill="#F4A261"/>
+            <polygon class="sway" points="180,229 180,243 190,236" fill="#6FB389"/>
+            <polygon class="sway" points="210,231 210,245 220,238" fill="#F4A261"/>
+            <polygon class="sway" points="240,230 240,244 250,237" fill="#A8D5BA"/>
+            <polygon class="sway" points="270,229 270,243 280,236" fill="#F4A261"/>
           </g>
 
           <!-- pennant flags on right hill -->
           <g>
             <path d="M820,232 C 880,222 940,232 1000,225" stroke="#2C5F5D" stroke-width="1.2" fill="none" class="dark:stroke-mint-200"/>
-            <polygon points="840,228 840,242 850,235" fill="#A8D5BA"/>
-            <polygon points="870,226 870,240 880,233" fill="#F4A261"/>
-            <polygon points="900,228 900,242 910,235" fill="#6FB389"/>
-            <polygon points="930,226 930,240 940,233" fill="#F4A261"/>
-            <polygon points="960,227 960,241 970,234" fill="#A8D5BA"/>
+            <polygon class="sway" points="840,228 840,242 850,235" fill="#A8D5BA"/>
+            <polygon class="sway" points="870,226 870,240 880,233" fill="#F4A261"/>
+            <polygon class="sway" points="900,228 900,242 910,235" fill="#6FB389"/>
+            <polygon class="sway" points="930,226 930,240 940,233" fill="#F4A261"/>
+            <polygon class="sway" points="960,227 960,241 970,234" fill="#A8D5BA"/>
           </g>
 
           <!-- trees: simple triangle pines -->
@@ -488,9 +669,9 @@
           </g>
 
           <!-- a couple birds -->
-          <g stroke="#2C5F5D" class="dark:stroke-mint-200" stroke-width="1.5" fill="none" stroke-linecap="round">
-            <path d="M380,90 q 8,-8 16,0 q 8,-8 16,0"/>
-            <path d="M770,80 q 6,-6 12,0 q 6,-6 12,0"/>
+          <g stroke="#2C5F5D" class="dark:stroke-mint-200" stroke-width="1.5" fill="none" stroke-linecap="round" transform="translate(0,60)">
+            <path class="bird" d="M380,90 q 8,-8 16,0 q 8,-8 16,0"/>
+            <path class="bird" style="animation-delay:-9s" d="M770,80 q 6,-6 12,0 q 6,-6 12,0"/>
           </g>
         </svg>
       </div>
@@ -505,41 +686,56 @@
 
     <!-- ========== ABOUT ========== -->
     <section id="about" class="section">
-      <div class="max-w-prose mx-auto px-5 md:px-6">
-        <header class="text-center mb-10">
+      <div class="max-w-4xl mx-auto px-5 md:px-6">
+        <header class="text-center mb-10 reveal">
           <p class="font-script text-2xl text-mint-600 dark:text-mint-300">a little</p>
           <h2 class="font-script text-5xl md:text-6xl text-teal-700 dark:text-mint-200 leading-none">About.</h2>
         </header>
 
-        <div class="grid md:grid-cols-5 gap-8 items-center">
-          <div class="md:col-span-2">
-            <div class="card p-3 rotate-[-2deg] hover:rotate-0 transition-transform duration-300">
+        <div class="grid md:grid-cols-5 gap-10 md:gap-12 items-start">
+          <div class="md:col-span-2 md:sticky md:top-28 reveal">
+            <div class="card p-3 rotate-[-2deg] hover:rotate-0 transition-transform duration-300 max-w-xs mx-auto">
               <img src="../../../assets/images/about.png"
-                   alt="A friendly illustration representing Rafat's about story"
+                   alt="Rafat smiling, in a striped kurta, with festival lights behind him"
                    loading="lazy" width="800" height="600"
                    class="w-full h-auto rounded-xl object-cover aspect-[4/3]" />
               <p class="font-script text-2xl text-coral-500 text-center mt-2">— hi there —</p>
             </div>
           </div>
 
-          <div class="md:col-span-3 space-y-5 text-[17px] leading-relaxed">
+          <div class="md:col-span-3 space-y-5 text-[17px] leading-relaxed reveal reveal-d1">
             <p>
-              I've been writing software for over <strong class="text-teal-800 dark:text-mint-100">9 years</strong>, with the last
-              <strong class="text-teal-800 dark:text-mint-100">7 fully on the web</strong>. Backend architecture is my home turf —
-              I love designing systems that are reliable, maintainable, and feel kind to the next person who reads them.
+              I've been building software since <strong class="text-teal-800 dark:text-mint-100">2016</strong>: ten years of backend,
+              and lately <strong class="text-teal-800 dark:text-mint-100">AI systems people actually rely on</strong>. At TechJays I build
+              LLM agents, and the guardrails and eval suites that keep their answers grounded.
             </p>
             <p>
-              I lean on <strong>TDD</strong>, <strong>Git Flow</strong>, and <strong>Docker</strong>, and I have a soft spot
-              for microservices that don't try to be clever for cleverness' sake. A bit of product thinking sneaks
-              into my work too — I like understanding <em>why</em> something is being built before deciding
-              <em>how</em>.
+              Backend architecture is still home turf: systems that are reliable, maintainable, and kind to the next person who reads them.
+              I don't trust what I can't test: <strong>TDD</strong> for code, <strong>evals</strong> for models. And I like knowing
+              <em>why</em> something's being built before deciding <em>how</em>.
             </p>
 
-            <ul class="grid grid-cols-2 gap-3 pt-2">
-              <li class="card px-4 py-3"><span class="font-script text-2xl text-mint-600 dark:text-mint-300 block leading-none">9+</span><span class="text-sm">years writing software</span></li>
-              <li class="card px-4 py-3"><span class="font-script text-2xl text-mint-600 dark:text-mint-300 block leading-none">7+</span><span class="text-sm">years on the web</span></li>
-              <li class="card px-4 py-3"><span class="font-script text-2xl text-mint-600 dark:text-mint-300 block leading-none">3</span><span class="text-sm">platforms shipped</span></li>
-              <li class="card px-4 py-3"><span class="font-script text-2xl text-mint-600 dark:text-mint-300 block leading-none">82%</span><span class="text-sm">peak test coverage</span></li>
+            <ul class="grid grid-cols-2 gap-x-6 gap-y-7 pt-5 mt-2 border-t border-mint-200 dark:border-forest-700">
+              <li class="lead-stat">
+                <span class="lead-num" data-count="10" data-suffix="+">10+</span>
+                <span class="block mt-2 text-[15px] font-extrabold text-teal-800 dark:text-mint-100 leading-snug">years shipping production systems</span>
+                <span class="block mt-1 text-[13px] text-teal-700/75 dark:text-mint-200/70 leading-snug">Since 2016, across five engineering teams</span>
+              </li>
+              <li class="lead-stat">
+                <span class="lead-num" data-count="3" data-suffix="">3</span>
+                <span class="block mt-2 text-[15px] font-extrabold text-teal-800 dark:text-mint-100 leading-snug">AI products I lead</span>
+                <span class="block mt-1 text-[13px] text-teal-700/75 dark:text-mint-200/70 leading-snug">AI Manager, Meeting Intelligence and bos-triage at TechJays</span>
+              </li>
+              <li class="lead-stat">
+                <span class="lead-num" data-count="2" data-suffix="">2</span>
+                <span class="block mt-2 text-[15px] font-extrabold text-teal-800 dark:text-mint-100 leading-snug">live portals on a pipeline I built from zero</span>
+                <span class="block mt-1 text-[13px] text-teal-700/75 dark:text-mint-200/70 leading-snug">Source code in, navigation guides out, so the assistant knows its way</span>
+              </li>
+              <li class="lead-stat">
+                <span class="lead-num" data-count="43" data-suffix="">43</span>
+                <span class="block mt-2 text-[15px] font-extrabold text-teal-800 dark:text-mint-100 leading-snug">eval cases gating every agent change</span>
+                <span class="block mt-1 text-[13px] text-teal-700/75 dark:text-mint-200/70 leading-snug">Escalation and date-resolution suites I wrote, enforced in CI</span>
+              </li>
             </ul>
           </div>
         </div>
@@ -555,113 +751,133 @@
 
     <!-- ========== EXPERIENCE / WORK ========== -->
     <section id="work" class="section bg-cream-50 dark:bg-forest-800/40">
-      <div class="max-w-prose mx-auto px-5 md:px-6">
-        <header class="text-center mb-10">
-          <p class="font-script text-2xl text-mint-600 dark:text-mint-300">here's</p>
-          <h2 class="font-script text-5xl md:text-6xl text-teal-700 dark:text-mint-200 leading-none">What I do.</h2>
-          <p class="mt-3 text-base text-teal-700/80 dark:text-mint-100/80">A little timeline of the places I've called work-home.</p>
+      <div class="max-w-2xl mx-auto px-5 md:px-6">
+        <header class="text-center mb-10 reveal">
+          <p class="font-script text-2xl text-mint-600 dark:text-mint-300">ten years, five teams</p>
+          <h2 class="font-script text-5xl md:text-6xl text-teal-700 dark:text-mint-200 leading-none">Where I've worked.</h2>
+          <p class="mt-3 text-base text-teal-700/80 dark:text-mint-100/80">The current chapter up front. Tap any earlier one to open it.</p>
         </header>
 
-        <ol class="relative border-l-2 border-dashed border-mint-300 dark:border-forest-600 ml-3 space-y-10">
-          <!-- Job 1 - Current -->
-          <li class="pl-6 relative">
-            <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-coral-400 border-4 border-cream-100 dark:border-forest-900" aria-hidden="true"></span>
-            <article class="card p-6">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="text-xl font-extrabold text-teal-800 dark:text-mint-100">Lead Software Engineer</h3>
+        <ol class="relative border-l-2 border-dashed border-mint-300 dark:border-forest-600 ml-3 space-y-6">
+          <!-- Current -->
+          <li class="pl-6 relative reveal">
+            <span class="absolute -left-[13px] top-6 w-6 h-6 rounded-full bg-coral-400 border-4 border-cream-100 dark:border-forest-900 pulse-dot" aria-hidden="true"></span>
+            <article class="card p-6 md:p-7 ring-1 ring-mint-200 dark:ring-forest-600">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="role">Now</span>
                 <span class="text-sm font-semibold text-coral-500">Jul 2025 – Present</span>
               </div>
-              <p class="text-sm text-teal-700/80 dark:text-mint-200/80 mt-1">
-                <strong>TechJays</strong> · Remote
-              </p>
-              <ul class="mt-4 space-y-2 list-disc list-outside pl-5 text-[16px]">
-                <li>Lead the engineering team on an AI platform combining <strong>AI Manager</strong> — an AI-powered reporting system that automates analytics generation and insight delivery — with <strong>Meeting Intelligence</strong>, which captures and synthesizes meeting context into actionable summaries.</li>
-                <li>Contribute to <strong>HireFinch</strong>, the in-house AI candidate-evaluation platform that runs structured coding assessments and AI interviews so recruiters only meet validated talent.</li>
-                <li>Currently engaged with <strong>Fleetworthy</strong> (client) — the fleet-readiness platform unifying safety &amp; compliance, toll payments, and weigh-station bypass, trusted by ~80% of the largest North American fleets.</li>
-                <li>Lead architecture decisions across products, set engineering standards, and mentor the team on Python/Django + LLM-integrated systems.</li>
+              <h3 class="mt-3 text-2xl font-extrabold text-teal-800 dark:text-mint-100">Lead Software Engineer</h3>
+              <p class="text-sm text-teal-700/80 dark:text-mint-200/80 mt-0.5"><strong>TechJays</strong> · Remote</p>
+              <ul class="mt-4 space-y-2.5 list-disc list-outside pl-5 text-[16px]">
+                <li>Lead engineering on <strong>AI Manager</strong> and <strong>Meeting Intelligence</strong>: AI reporting and meeting summaries people act on.</li>
+                <li>For <strong>Fleetworthy</strong> (client): built the pipeline that guides its AI assistant around the portal, live on two portals, plus answer guardrails and CI-gating evals.</li>
+                <li>Lead <strong>bos-triage</strong>, AI inbox triage on TechJays' agent platform, now in internal pilot.</li>
+                <li>Contribute to <strong>HireFinch</strong> and <strong>tokenkit</strong>; set engineering standards and mentor the team.</li>
               </ul>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="chip">Python</span><span class="chip">Django</span><span class="chip">PostgreSQL</span>
-                <span class="chip">Google Cloud</span><span class="chip">OpenAI</span><span class="chip">Elasticsearch</span>
-                <span class="chip">Kibana</span>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Python</span><span class="chip">LangGraph</span><span class="chip">Databricks</span><span class="chip">Django</span>
+                <span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Google Cloud</span>
               </div>
             </article>
           </li>
 
-          <!-- Job 2 - Green Pants Studio -->
-          <li class="pl-6 relative">
-            <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-coral-300 border-4 border-cream-100 dark:border-forest-900" aria-hidden="true"></span>
-            <article class="card p-6">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="text-xl font-extrabold text-teal-800 dark:text-mint-100">Senior Software Engineer</h3>
-                <span class="text-sm font-semibold text-coral-500">Mar 2024 – Jul 2025</span>
+          <li class="pl-6 relative reveal">
+            <span class="absolute -left-[11px] top-5 w-5 h-5 rounded-full bg-mint-400 border-4 border-cream-100 dark:border-forest-900" aria-hidden="true"></span>
+            <details class="role-old card group">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="flex-1 min-w-0">
+                  <span class="block text-lg font-extrabold text-teal-800 dark:text-mint-100">Green Pants Studio</span>
+                  <span class="block text-sm text-teal-700/80 dark:text-mint-200/80">Senior Software Engineer · Remote</span>
+                </span>
+                <span class="text-sm font-semibold text-coral-500 whitespace-nowrap hidden sm:inline">Mar 2024 – Jul 2025</span>
+                <span class="chev w-9 h-9 rounded-full bg-mint-100 dark:bg-forest-700 flex items-center justify-center text-teal-700 dark:text-mint-200 shrink-0" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </summary>
+              <div class="px-5 pb-5 -mt-1">
+                <p class="text-sm font-semibold text-coral-500 sm:hidden mb-2">Mar 2024 – Jul 2025</p>
+                <ul class="space-y-2 list-disc list-outside pl-5 text-[16px]">
+                  <li>Built real-time multi-vendor auctions with live video streaming for <strong>Vendidit</strong> (client).</li>
+                  <li>Scaled the platform to support thousands of concurrent users.</li>
+                  <li>Seller onboarding, inventory, and real-time SendGrid buyer–seller notifications.</li>
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-2"><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">PostgreSQL</span><span class="chip">AWS</span><span class="chip">Next.js</span><span class="chip">TypeScript</span></div>
               </div>
-              <p class="text-sm text-teal-700/80 dark:text-mint-200/80 mt-1">
-                <strong>Green Pants Studio</strong> · Remote · Dhaka, Bangladesh
-              </p>
-              <ul class="mt-4 space-y-2 list-disc list-outside pl-5 text-[16px]">
-                <li>Built a robust multi-vendor system for <strong>Vendidit</strong> (client) covering seller onboarding, inventory, and customer management.</li>
-                <li>Integrated SendGrid for real-time buyer-seller email notifications.</li>
-                <li>Achieved 53% unit test coverage using Jest and monitored performance via AWS CloudWatch.</li>
-                <li>Built real-time auction functionality with live video streaming for richer engagement.</li>
-                <li>Enhanced platform reliability and scalability to support thousands of concurrent users.</li>
-                <li>Collaborated cross-functionally to align engineering with business objectives.</li>
-              </ul>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">PostgreSQL</span>
-                <span class="chip">AWS</span><span class="chip">Lambda</span><span class="chip">React</span>
-                <span class="chip">Next.js</span><span class="chip">TypeScript</span>
-              </div>
-            </article>
+            </details>
           </li>
 
-          <!-- Job 2 -->
-          <li class="pl-6 relative">
-            <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-mint-500 border-4 border-cream-100 dark:border-forest-900" aria-hidden="true"></span>
-            <article class="card p-6">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="text-xl font-extrabold text-teal-800 dark:text-mint-100">Senior Software Engineer</h3>
-                <span class="text-sm font-semibold text-coral-500">Dec 2021 – Feb 2024</span>
+          <li class="pl-6 relative reveal">
+            <span class="absolute -left-[11px] top-5 w-5 h-5 rounded-full bg-mint-400 border-4 border-cream-100 dark:border-forest-900" aria-hidden="true"></span>
+            <details class="role-old card group">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="flex-1 min-w-0">
+                  <span class="block text-lg font-extrabold text-teal-800 dark:text-mint-100">Cefalo Bangladesh</span>
+                  <span class="block text-sm text-teal-700/80 dark:text-mint-200/80">Senior Software Engineer · Hybrid</span>
+                </span>
+                <span class="text-sm font-semibold text-coral-500 whitespace-nowrap hidden sm:inline">Dec 2021 – Feb 2024</span>
+                <span class="chev w-9 h-9 rounded-full bg-mint-100 dark:bg-forest-700 flex items-center justify-center text-teal-700 dark:text-mint-200 shrink-0" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </summary>
+              <div class="px-5 pb-5 -mt-1">
+                <p class="text-sm font-semibold text-coral-500 sm:hidden mb-2">Dec 2021 – Feb 2024</p>
+                <ul class="space-y-2 list-disc list-outside pl-5 text-[16px]">
+                  <li>Built a subscription system in Laravel and Node running across multiple sites, including <strong>friflyt.no</strong>.</li>
+                  <li>Shipped <strong>leid.no</strong>'s tool-rental microservices with QR-code borrowing.</li>
+                  <li>Reached 82.4% unit-test coverage with Jest; served Elasticsearch data through AWS Lambda.</li>
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-2"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Laravel</span><span class="chip">Next.js</span><span class="chip">Elasticsearch</span><span class="chip">Lambda</span></div>
               </div>
-              <p class="text-sm text-teal-700/80 dark:text-mint-200/80 mt-1">
-                <strong>Cefalo Bangladesh Ltd.</strong> · Hybrid
-              </p>
-              <ul class="mt-4 space-y-2 list-disc list-outside pl-5 text-[16px]">
-                <li>Microservice-based web apps for a rental service using Node.js &amp; Next.js (leid.no).</li>
-                <li>QR-code-based borrowing flow for tool rentals.</li>
-                <li>Subscription system in PHP/Laravel/Node/Express used across multiple sites (friflyt.no, 5M subscribers).</li>
-                <li>Elasticsearch-served data via AWS Lambda.</li>
-                <li>Custom Node modules; 82.4% unit-test coverage with Jest.</li>
-              </ul>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">PHP</span>
-                <span class="chip">Laravel</span><span class="chip">AWS</span><span class="chip">TypeScript</span>
-                <span class="chip">Dato CMS</span><span class="chip">Elasticsearch</span><span class="chip">Lambda</span>
-              </div>
-            </article>
+            </details>
           </li>
 
-          <!-- Job 3 -->
-          <li class="pl-6 relative">
-            <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-mint-300 border-4 border-cream-100 dark:border-forest-900" aria-hidden="true"></span>
-            <article class="card p-6">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="text-xl font-extrabold text-teal-800 dark:text-mint-100">Senior Software Engineer</h3>
-                <span class="text-sm font-semibold text-coral-500">May 2020 – Oct 2021</span>
+          <li class="pl-6 relative reveal">
+            <span class="absolute -left-[11px] top-5 w-5 h-5 rounded-full bg-mint-400 border-4 border-cream-100 dark:border-forest-900" aria-hidden="true"></span>
+            <details class="role-old card group">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="flex-1 min-w-0">
+                  <span class="block text-lg font-extrabold text-teal-800 dark:text-mint-100">Thrive EdTech</span>
+                  <span class="block text-sm text-teal-700/80 dark:text-mint-200/80">Senior Software Engineer · Hybrid</span>
+                </span>
+                <span class="text-sm font-semibold text-coral-500 whitespace-nowrap hidden sm:inline">May 2020 – Oct 2021</span>
+                <span class="chev w-9 h-9 rounded-full bg-mint-100 dark:bg-forest-700 flex items-center justify-center text-teal-700 dark:text-mint-200 shrink-0" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </summary>
+              <div class="px-5 pb-5 -mt-1">
+                <p class="text-sm font-semibold text-coral-500 sm:hidden mb-2">May 2020 – Oct 2021</p>
+                <ul class="space-y-2 list-disc list-outside pl-5 text-[16px]">
+                  <li>Microservices for learning analytics that track student and teacher progress over time.</li>
+                  <li>School management with routine planning, plus Zoom and Google Meet virtual classrooms.</li>
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-2"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">React</span><span class="chip">AWS</span></div>
               </div>
-              <p class="text-sm text-teal-700/80 dark:text-mint-200/80 mt-1">
-                <strong>Thrive EdTech</strong> · Hybrid
-              </p>
-              <ul class="mt-4 space-y-2 list-disc list-outside pl-5 text-[16px]">
-                <li>Microservice web applications for learning analytics.</li>
-                <li>Tracked student/teacher results and progress over time.</li>
-                <li>School management with routine planning, plus Zoom &amp; Google Meet for virtual classrooms.</li>
-              </ul>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span>
-                <span class="chip">React</span><span class="chip">AWS</span>
+            </details>
+          </li>
+
+          <li class="pl-6 relative reveal">
+            <span class="absolute -left-[11px] top-5 w-5 h-5 rounded-full bg-mint-400 border-4 border-cream-100 dark:border-forest-900" aria-hidden="true"></span>
+            <details class="role-old card group">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="flex-1 min-w-0">
+                  <span class="block text-lg font-extrabold text-teal-800 dark:text-mint-100">Rapid Web Services</span>
+                  <span class="block text-sm text-teal-700/80 dark:text-mint-200/80">Senior Software Engineer · Team Lead · Dhaka</span>
+                </span>
+                <span class="text-sm font-semibold text-coral-500 whitespace-nowrap hidden sm:inline">Oct 2016 – Apr 2020</span>
+                <span class="chev w-9 h-9 rounded-full bg-mint-100 dark:bg-forest-700 flex items-center justify-center text-teal-700 dark:text-mint-200 shrink-0" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </summary>
+              <div class="px-5 pb-5 -mt-1">
+                <p class="text-sm font-semibold text-coral-500 sm:hidden mb-2">Oct 2016 – Apr 2020</p>
+                <ul class="space-y-2 list-disc list-outside pl-5 text-[16px]">
+                  <li>Led the team building a REST inventory platform with Elasticsearch search and real-time Kibana dashboards.</li>
+                  <li>Implemented configurable business models per organization, plus data encryption.</li>
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-2"><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">React</span><span class="chip">Elasticsearch</span><span class="chip">Kibana</span><span class="chip">AWS</span></div>
               </div>
-            </article>
+            </details>
           </li>
         </ol>
       </div>
@@ -677,93 +893,111 @@
     <!-- ========== PROJECTS ========== -->
     <section id="projects" class="section">
       <div class="max-w-5xl mx-auto px-5 md:px-6">
-        <header class="text-center mb-12 max-w-prose mx-auto">
-          <p class="font-script text-2xl text-mint-600 dark:text-mint-300">a few of</p>
+        <header class="mb-12 max-w-2xl reveal">
+          <p class="font-script text-2xl text-mint-600 dark:text-mint-300">lately, mostly agents —</p>
           <h2 class="font-script text-5xl md:text-6xl text-teal-700 dark:text-mint-200 leading-none">Things I've built.</h2>
-          <p class="mt-3 text-base text-teal-700/80 dark:text-mint-100/80">Real platforms shipped to real users — written with care.</p>
+          <p class="mt-3 text-base text-teal-700/80 dark:text-mint-100/80">Two case studies from agents in production, then the rest. The code is client or internal, so here are the design, the trade-offs and the numbers instead.</p>
         </header>
 
-        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          <!-- Project 1 -->
-          <article class="card overflow-hidden flex flex-col">
-            <div class="aspect-[4/3] overflow-hidden bg-mint-100 dark:bg-forest-700">
-              <img src="../../../assets/images/projects/friflyt.png"
-                   alt="Screenshot of friflyt.no e-news platform"
-                   loading="lazy" width="800" height="600"
-                   class="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.02]" />
-            </div>
-            <div class="p-5 flex flex-col grow">
-              <h3 class="font-script text-3xl text-teal-700 dark:text-mint-200 leading-none">E-news platform</h3>
-              <p class="text-sm font-semibold text-coral-500 mt-1">friflyt.no</p>
-              <p class="mt-3 text-[15px] grow">
-                Delivers news and reports on skiing and outdoor adventure, focused on Norwegian nature
-                and seasonal activities.
-              </p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="chip">Express</span><span class="chip">MySQL</span><span class="chip">AWS</span><span class="chip">Lambda</span>
-              </div>
-              <a href="https://friflyt.no" target="_blank" rel="noopener noreferrer"
-                 class="mt-5 inline-flex items-center gap-2 text-teal-700 dark:text-mint-200 font-bold hover:text-coral-500 transition-colors"
-                 aria-label="Visit friflyt.no (opens in new tab)">
-                Take a peek
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-            </div>
-          </article>
 
-          <!-- Project 2 -->
-          <article class="card overflow-hidden flex flex-col">
-            <div class="aspect-[4/3] overflow-hidden bg-mint-100 dark:bg-forest-700">
-              <img src="../../../assets/images/projects/leid.png"
-                   alt="Screenshot of leid.no e-commerce rental platform"
-                   loading="lazy" width="800" height="600"
-                   class="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.02]" />
-            </div>
-            <div class="p-5 flex flex-col grow">
-              <h3 class="font-script text-3xl text-teal-700 dark:text-mint-200 leading-none">E-Commerce Platform</h3>
-              <p class="text-sm font-semibold text-coral-500 mt-1">leid.no</p>
-              <p class="mt-3 text-[15px] grow">
-                A platform for renting tools — borrow instead of buy, with a friendly QR-code system
-                for easy access.
-              </p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="chip">Express</span><span class="chip">PostgreSQL</span><span class="chip">AWS</span><span class="chip">Lambda</span>
+        <!-- Case study 01: Fleetworthy assistant -->
+        <article class="card p-6 md:p-9 reveal" id="case-fleet"><div class="flex flex-wrap items-center gap-2"><span class="role">Case study 01</span><span class="role">Client · Fleetworthy</span><span class="text-xs font-semibold text-teal-700/70 dark:text-mint-200/70">Apr 2026 – now · LangGraph · Databricks · Claude · MLflow</span></div><h3 class="mt-4 text-[1.7rem] md:text-[2.35rem] font-extrabold tracking-tight text-teal-800 dark:text-mint-100 leading-[1.12] max-w-3xl">An AI assistant that may say &ldquo;I don't know&rdquo;, but not be wrong.</h3><ul class="cs-stats"><li><span class="cs-num">2</span><span class="block text-[13px] leading-snug mt-1">portals live on the wayfinding pipeline, refreshed hourly</span></li><li><span class="cs-num">43</span><span class="block text-[13px] leading-snug mt-1">eval cases I wrote, gating CI</span></li><li><span class="cs-num">0→40%</span><span class="block text-[13px] leading-snug mt-1">pass rate on the hardest date case after one fix</span></li><li><span class="cs-num">5</span><span class="block text-[13px] leading-snug mt-1">answer checks that strip, replace, withhold or measure instead of guessing</span></li></ul><p class="mt-4 text-[16px] max-w-3xl">Fleetworthy's in-portal assistant answers fleet toll, violation and safety questions for customers. A wrong figure or a made-up portal step costs the client trust and support tickets. I built the pipeline that tells the agent how the portal is laid out, the guards that check its answers before they reach a customer, and the eval suites that gate every change.</p><div class="mt-8 max-w-3xl">
+            <div class="term p-5 md:p-6 font-mono text-[11px] sm:text-[12.5px] md:text-[13.5px] leading-relaxed" id="agentTrace" aria-label="Simplified agent trace showing tool calls and answer checks">
+              <div class="flex items-center gap-1.5 mb-4" aria-hidden="true">
+                <span class="w-3 h-3 rounded-full bg-coral-400"></span><span class="w-3 h-3 rounded-full bg-[#F7C29A]"></span><span class="w-3 h-3 rounded-full bg-mint-400"></span>
+                <span class="ml-3 text-[11px] dim">agent trace · simplified example</span>
               </div>
-              <a href="https://leid.no" target="_blank" rel="noopener noreferrer"
-                 class="mt-5 inline-flex items-center gap-2 text-teal-700 dark:text-mint-200 font-bold hover:text-coral-500 transition-colors"
-                 aria-label="Visit leid.no (opens in new tab)">
-                Take a peek
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
+              <div class="term-line"><span class="dim">user ›</span> <span class="you">Why was this toll charged twice last week?</span></div>
+              <div class="term-line"><span class="dim">plan ›</span> scope to the caller's accounts · resolve "last week"</div>
+              <div class="term-line"><span class="t-tool">tool ›</span> resolve_date_range("last week") <span class="dim">→ Nov 23 – Nov 29</span></div>
+              <div class="term-line"><span class="t-tool">tool ›</span> toll_transactions(account, range) <span class="dim">→ 2 matches</span></div>
+              <div class="term-line"><span class="t-tool">tool ›</span> kb_search("duplicate toll charge") <span class="dim">→ 1 article</span></div>
+              <div class="term-line"><span class="ok">✓ disclosure</span> leads with the posted-date limitation</div>
+              <div class="term-line"><span class="ok">✓ links     </span> only links the KB returned this turn</div>
+              <div class="term-line"><span class="ok">✓ portal    </span> every step named is one a tool declared</div>
+              <div class="term-line"><span class="ok">✓ card      </span> data card backed by data fetched this turn</div>
+              <div class="term-line"><span class="ok">✓ ci        </span> escalation + date evals passing</div>
+              <div class="term-line caret"><span class="dim">reply ›</span> <span class="you">grounded answer, with sources</span></div>
             </div>
-          </article>
+            <p class="font-kalam text-coral-500 text-[15px] mt-3 text-right -rotate-1" aria-hidden="true">↑ those ✓ lines are the part I obsess over</p>
+          </div><details class="case-more mt-8"><summary class="case-more-btn"><span>Read the full case study</span><span class="text-[13px] font-semibold opacity-70">architecture · decisions · numbers · 4 min</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="case-body"><div class="mt-10 grid lg:grid-cols-2 gap-8"><div><p class="cs-label">Request path</p><ol class="flow"><li class="flow-step"><span class="flow-n">01</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Portal chat widget</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">Embedded in the customer portal</span></li><li class="flow-step"><span class="flow-n">02</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">API gateway</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">FastAPI on Azure; checks sign-in and which accounts the user may see</span></li><li class="flow-step"><span class="flow-n">03</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">LangGraph agent</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">On Databricks, Claude via a model endpoint, every run traced in MLflow</span></li><li class="flow-step"><span class="flow-n">04</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Tools</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">Fleet and toll APIs, knowledge-base vector search, date resolver, portal navigation</span></li><li class="flow-step"><span class="flow-n">05</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Answer guards</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">Run on the response, while it streams and again at the end</span></li><li class="flow-step"><span class="flow-n">06</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Answer or handoff</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">A grounded reply, or escalation to human support</span></li></ol></div><div><p class="cs-label">Wayfinding pipeline · built from zero</p><ol class="flow"><li class="flow-step"><span class="flow-n">01</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Portal repo push</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">Triggers the pipeline, plus an hourly schedule</span></li><li class="flow-step"><span class="flow-n">02</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Routes from code</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">Extracted from source with an AST parser, so they are exact</span></li><li class="flow-step"><span class="flow-n">03</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Model writes the prose</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">Descriptions and keywords, from a schema with no field for the route</span></li><li class="flow-step"><span class="flow-n">04</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Quality gates</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">Schema, uniqueness, links, regressions; fail if over 5% of keywords drop</span></li><li class="flow-step"><span class="flow-n">05</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Atomic publish</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">To a data volume the agent loads at startup</span></li><li class="flow-step"><span class="flow-n">06</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Live on 2 portals</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">The agent walks people to the right page</span></li></ol></div></div><div class="mt-9"><p class="cs-label">Answer checks I wrote or co-wrote: what they catch, and what happens instead</p><div><table class="guard-table w-full text-[14px] text-left"><thead><tr class="text-[12px] uppercase tracking-wide text-teal-700/70 dark:text-mint-200/70"><th class="py-2 pr-4 font-bold">Guard</th><th class="py-2 pr-4 font-bold">Catches</th><th class="py-2 font-bold">On failure</th></tr></thead><tbody class="divide-y divide-mint-200 dark:divide-forest-700"><tr><td data-label="Guard" class="py-2.5 pr-4 align-top font-bold text-teal-800 dark:text-mint-100">Link guard</td><td data-label="Catches" class="py-2.5 pr-4 align-top">Help-center links the knowledge base didn't return this turn</td><td data-label="On failure" class="py-2.5 align-top text-teal-700/90 dark:text-mint-200/90">Link removed, not rewritten</td></tr><tr><td data-label="Guard" class="py-2.5 pr-4 align-top font-bold text-teal-800 dark:text-mint-100">Portal-action guard</td><td data-label="Catches" class="py-2.5 pr-4 align-top">Buttons or menus the answer describes that no tool declared</td><td data-label="On failure" class="py-2.5 align-top text-teal-700/90 dark:text-mint-200/90">Sentence replaced with the right support channel</td></tr><tr><td data-label="Guard" class="py-2.5 pr-4 align-top font-bold text-teal-800 dark:text-mint-100">Ungrounded-card gate</td><td data-label="Catches" class="py-2.5 pr-4 align-top">A data card on a turn that fetched no data</td><td data-label="On failure" class="py-2.5 align-top text-teal-700/90 dark:text-mint-200/90">Card withheld: a visible non-answer beats a silent wrong one</td></tr><tr><td data-label="Guard" class="py-2.5 pr-4 align-top font-bold text-teal-800 dark:text-mint-100">Posted-date disclosure</td><td data-label="Catches" class="py-2.5 pr-4 align-top">Toll answers that skip the posted-date limitation</td><td data-label="On failure" class="py-2.5 align-top text-teal-700/90 dark:text-mint-200/90">Answer must lead with it</td></tr><tr><td data-label="Guard" class="py-2.5 pr-4 align-top font-bold text-teal-800 dark:text-mint-100">KB attribution</td><td data-label="Catches" class="py-2.5 pr-4 align-top">Facts credited to the wrong article</td><td data-label="On failure" class="py-2.5 align-top text-teal-700/90 dark:text-mint-200/90">Measured, logged on every trace</td></tr></tbody></table></div></div><div class="mt-9 grid md:grid-cols-2 gap-8"><div><p class="cs-label">How the evals gate a change</p><ul class="cs-list"><li><strong>Escalation suite, 14 cases:</strong> the agent hands off to support for the right reason, and doesn't when it shouldn't.</li><li><strong>Date-resolution suite, 29 cases:</strong> &ldquo;last week&rdquo; and &ldquo;July 4th&rdquo; resolve to the right period; stale dates are banned.</li><li>Hand-written cases, mocked tools, a real model, run in CI on every change. Escalation tolerates at most 10% behavioral misses and one false negative; contract cases must pass every sample.</li><li>The LLM-judge score is tracked as a trend and <strong>never gates</strong>. Gates stay deterministic.</li></ul></div><div><p class="cs-label">Trade-offs</p><ul class="cs-list"><li><strong>Routes from code, prose from the model.</strong> The model can't invent a URL: its output has no field for one.</li><li><strong>Shadow first, then enforce.</strong> New guards only log until their precision is measured on real traces.</li><li><strong>Precision decides scope.</strong> The link guard acts on URLs only: 3 of 3 flagged URLs were real errors, against 2 of 10 flagged names.</li><li><strong>Pin what you can, detect drift where you can't.</strong> The pipeline pins a dated model version; the agent's endpoint only offers a rolling alias, so every trace carries a prompt-version hash.</li></ul></div></div></div></details>
+        </article>
 
-          <!-- Project 3 -->
-          <article class="card overflow-hidden flex flex-col">
-            <div class="aspect-[4/3] overflow-hidden bg-mint-100 dark:bg-forest-700">
-              <img src="../../../assets/images/projects/vendidit.png"
-                   alt="Screenshot of vendidit.com online auction platform"
-                   loading="lazy" width="800" height="600"
-                   class="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.02]" />
+        <!-- Case study 02: bos-triage -->
+        <article class="card p-6 md:p-9 mt-10 reveal" id="case-triage"><div class="flex flex-wrap items-center gap-2"><span class="role">Case study 02</span><span class="role">TechJays · Lead</span><span class="text-xs font-semibold text-teal-700/70 dark:text-mint-200/70">Nov 2026 – now · Python · agents · Google Workspace</span></div><h3 class="mt-4 text-[1.7rem] md:text-[2.35rem] font-extrabold tracking-tight text-teal-800 dark:text-mint-100 leading-[1.12] max-w-3xl">An inbox agent that sends mail as you, built not to embarrass you.</h3><ul class="cs-stats"><li><span class="cs-num">37 / 0</span><span class="block text-[13px] leading-snug mt-1">shadow-week items / failures</span></li><li><span class="cs-num">286</span><span class="block text-[13px] leading-snug mt-1">model calls in 7 days, none failed or rate-limited</span></li><li><span class="cs-num">5,300+</span><span class="block text-[13px] leading-snug mt-1">tests across the triage service and agent harness</span></li><li><span class="cs-num">0</span><span class="block text-[13px] leading-snug mt-1">leaks tolerated before go-live</span></li></ul><p class="mt-4 text-[16px] max-w-3xl">bos-triage reads a founder's mail and chat, pings them only for what needs them now, and drafts replies. I lead it and own its rollout onto TechJays' shared agent: the PRs, the ops and the go-live gates. An agent that acts as a person has to be safe by design, not by hope.</p><details class="case-more mt-8"><summary class="case-more-btn"><span>Read the full case study</span><span class="text-[13px] font-semibold opacity-70">architecture · decisions · numbers · 3 min</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="case-body"><div class="mt-8 grid lg:grid-cols-2 gap-8"><div><p class="cs-label">Pipeline</p><ol class="flow"><li class="flow-step"><span class="flow-n">01</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Signed webhook + sweep</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">New mail or chat arrives; a 15-minute sweep catches anything missed</span></li><li class="flow-step"><span class="flow-n">02</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Queue and worker</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">Duplicate events dropped, thread fetched</span></li><li class="flow-step"><span class="flow-n">03</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Noise prefilter</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">Headers only: bulk, no-reply, bots</span></li><li class="flow-step"><span class="flow-n">04</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Urgency score</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">A ping at 0.6 or above; the rest go to morning and evening round-ups</span></li><li class="flow-step"><span class="flow-n">05</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Shared agent</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">Context, decide, work: a gist, a decision, a reply draft</span></li><li class="flow-step"><span class="flow-n">06</span><span class="block font-extrabold text-teal-800 dark:text-mint-100 text-[14px] leading-tight">Human approves</span><span class="block text-[12.5px] text-teal-700/75 dark:text-mint-200/70 mt-1 leading-snug">Sends as the person, after an undo window</span></li></ol></div><div><p class="cs-label">Safety by design</p><ul class="cs-list"><li><strong>Never auto-sends a draft its memory went into.</strong> A sender could steer the model into leaking private notes, so a code-only check decides eligibility, with reasons.</li><li><strong>Practice mode on by default:</strong> sends become drafts. Live sends wait out a 60-second undo, capped at 5 minutes.</li><li><strong>Shadow mode:</strong> the new agent runs beside the old engine on every item, its output reaches nobody, and people rate it. Any leak trips an alarm.</li><li><strong>Retention:</strong> message bodies cleared when a run ends, trace text after 14 days, answers after 30, with a daily purge.</li><li><strong>Fair under load:</strong> per-person leases and caps, so a burst of 50 events from one person delays no one else by more than one run.</li></ul></div></div><div class="mt-9 grid md:grid-cols-2 gap-8"><div><p class="cs-label">What the data said</p><ul class="cs-list"><li>The target: recall of urgent mail at no more than one false ping a day. The backtest on 30 days of history found <strong>zero</strong> urgent emails, because urgent work arrived over chat.</li><li>So measurement moved to a live pilot across mail <em>and</em> chat, judged by people's daily verdicts, then to shadow comparisons.</li><li>In the shadow week the agent wrote <strong>no drafts</strong>: it chose to notify, ask or stay quiet, more chief of staff than ghost-writer. So people rate its handling, not just its drafts.</li></ul></div><div><p class="cs-label">Go-live gates</p><ul class="cs-list"><li>At least 150 shadow items rated, 70% or more rated better or even.</li><li>Under 2% failures; 95% of runs inside 10 minutes.</li><li><strong>Zero</strong> leaks. Not a threshold, a hard stop.</li></ul></div></div></div></details>
+        </article>
+
+        <!-- More AI work -->
+        <h3 class="mt-14 mb-5 font-kalam text-xl text-teal-700 dark:text-mint-200 reveal">More AI work</h3>
+        <div class="grid gap-6 md:grid-cols-3">
+          <article class="card p-6 flex flex-col tilt-r reveal">
+            <div class="flex items-center justify-between gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-mint-100 dark:bg-forest-700 flex items-center justify-center text-mint-600 dark:text-mint-200 text-lg"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+              <span class="role">Lead</span>
             </div>
-            <div class="p-5 flex flex-col grow">
-              <h3 class="font-script text-3xl text-teal-700 dark:text-mint-200 leading-none">Online Auction</h3>
-              <p class="text-sm font-semibold text-coral-500 mt-1">vendidit.com</p>
-              <p class="mt-3 text-[15px] grow">
-                Real-time bidding on items with a smooth, interactive UX — multi-vendor and
-                built to scale.
-              </p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="chip">NestJS</span><span class="chip">PostgreSQL</span><span class="chip">AWS</span><span class="chip">Lambda</span>
-              </div>
-              <a href="https://vendidit.com" target="_blank" rel="noopener noreferrer"
-                 class="mt-5 inline-flex items-center gap-2 text-teal-700 dark:text-mint-200 font-bold hover:text-coral-500 transition-colors"
-                 aria-label="Visit vendidit.com (opens in new tab)">
-                Take a peek
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-            </div>
+            <h4 class="mt-4 text-xl font-extrabold tracking-tight text-teal-800 dark:text-mint-100 leading-snug">AI Manager + Meeting Intelligence</h4>
+            <p class="mt-2 text-[15px] grow">An AI platform that automates analytics reports and turns meetings into summaries and next steps people act on.</p>
+            <div class="mt-4 flex flex-wrap gap-2"><span class="chip">LLMs</span><span class="chip">Django</span><span class="chip">PostgreSQL</span></div>
           </article>
+          <article class="card p-6 flex flex-col tilt-r reveal">
+            <div class="flex items-center justify-between gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-mint-100 dark:bg-forest-700 flex items-center justify-center text-mint-600 dark:text-mint-200 text-lg"><i class="fa-solid fa-user-check" aria-hidden="true"></i></span>
+              <span class="role">Contributor</span>
+            </div>
+            <h4 class="mt-4 text-xl font-extrabold tracking-tight text-teal-800 dark:text-mint-100 leading-snug">HireFinch</h4>
+            <p class="mt-2 text-[15px] grow">AI candidate evaluation: structured coding assessments and AI interviews, so recruiters only meet validated talent.</p>
+            <div class="mt-4 flex flex-wrap gap-2"><span class="chip">LLMs</span><span class="chip">Python</span></div>
+          </article>
+          <article class="card p-6 flex flex-col tilt-l reveal">
+            <div class="flex items-center justify-between gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-mint-100 dark:bg-forest-700 flex items-center justify-center text-mint-600 dark:text-mint-200 text-lg"><i class="fa-solid fa-coins" aria-hidden="true"></i></span>
+              <span class="role">Contributor</span>
+            </div>
+            <h4 class="mt-4 text-xl font-extrabold tracking-tight text-teal-800 dark:text-mint-100 leading-snug">tokenkit</h4>
+            <p class="mt-2 text-[15px] grow">A Claude Code plugin that cuts AI coding-agent token spend with a local code graph and compact shell output, and shows the savings live.</p>
+            <div class="mt-4 flex flex-wrap gap-2"><span class="chip">Claude Code</span><span class="chip">MCP</span><span class="chip">Go</span></div>
+          </article>
+        </div>
+
+        <!-- Earlier web platforms -->
+        <h3 class="mt-14 mb-5 font-kalam text-xl text-teal-700 dark:text-mint-200 reveal">Before the agents: web platforms in the wild</h3>
+        <div class="grid gap-4 md:grid-cols-3">
+          <a href="https://friflyt.no" target="_blank" rel="noopener noreferrer" aria-label="Visit friflyt.no (opens in new tab)"
+             class="card p-3 flex items-center gap-4 group hover:-translate-y-1 transition-transform reveal">
+            <img src="../../../assets/images/projects/friflyt.png" alt="friflyt.no front page" loading="lazy" width="80" height="80"
+                 class="w-16 h-16 rounded-xl object-cover object-top shrink-0 bg-mint-100" />
+            <span class="min-w-0">
+              <span class="block font-extrabold text-teal-800 dark:text-mint-100">Subscriptions for outdoor news</span>
+              <span class="block text-sm text-teal-700/80 dark:text-mint-200/80">Subscription system behind Norway's outdoor-news sites.</span>
+              <span class="inline-flex items-center gap-1 text-sm font-bold text-coral-500 mt-0.5">friflyt.no
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </span>
+          </a>
+          <a href="https://leid.no" target="_blank" rel="noopener noreferrer" aria-label="Visit leid.no (opens in new tab)"
+             class="card p-3 flex items-center gap-4 group hover:-translate-y-1 transition-transform reveal">
+            <img src="../../../assets/images/projects/leid.png" alt="leid.no tool rental" loading="lazy" width="80" height="80"
+                 class="w-16 h-16 rounded-xl object-cover object-top shrink-0 bg-mint-100" />
+            <span class="min-w-0">
+              <span class="block font-extrabold text-teal-800 dark:text-mint-100">Borrow, don't buy</span>
+              <span class="block text-sm text-teal-700/80 dark:text-mint-200/80">Tool rental with QR-code pickup.</span>
+              <span class="inline-flex items-center gap-1 text-sm font-bold text-coral-500 mt-0.5">leid.no
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </span>
+          </a>
+          <a href="https://vendidit.com" target="_blank" rel="noopener noreferrer" aria-label="Visit vendidit.com (opens in new tab)"
+             class="card p-3 flex items-center gap-4 group hover:-translate-y-1 transition-transform reveal">
+            <img src="../../../assets/images/projects/vendidit.png" alt="Vendidit logo" loading="lazy" width="80" height="80"
+                 class="w-16 h-16 rounded-xl object-cover object-top shrink-0 bg-mint-100" />
+            <span class="min-w-0">
+              <span class="block font-extrabold text-teal-800 dark:text-mint-100">Live auctions</span>
+              <span class="block text-sm text-teal-700/80 dark:text-mint-200/80">Multi-vendor bidding with video streaming.</span>
+              <span class="inline-flex items-center gap-1 text-sm font-bold text-coral-500 mt-0.5">vendidit.com
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </span>
+          </a>
         </div>
       </div>
     </section>
@@ -778,32 +1012,72 @@
     <!-- ========== SKILLS ========== -->
     <section id="skills" class="section bg-cream-50 dark:bg-forest-800/40">
       <div class="max-w-4xl mx-auto px-5 md:px-6">
-        <header class="text-center mb-10 max-w-prose mx-auto">
-          <p class="font-script text-2xl text-mint-600 dark:text-mint-300">a handful of</p>
-          <h2 class="font-script text-5xl md:text-6xl text-teal-700 dark:text-mint-200 leading-none">Tools I love.</h2>
-          <p class="mt-3 text-base text-teal-700/80 dark:text-mint-100/80">The trusty bits I reach for, day to day.</p>
+        <header class="text-center mb-10 max-w-prose mx-auto reveal">
+          <p class="font-script text-2xl text-mint-600 dark:text-mint-300">a well-worn</p>
+          <h2 class="font-script text-5xl md:text-6xl text-teal-700 dark:text-mint-200 leading-none">Toolkit.</h2>
+          <p class="mt-3 text-base text-teal-700/80 dark:text-mint-100/80">What I build with.</p>
         </header>
 
-        <ul class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 md:gap-4" aria-label="Skills and technologies">
-          <li><div class="skill-tile" title="NestJS"><i class="fa-solid fa-feather" aria-hidden="true"></i><span>NestJS</span></div></li>
-          <li><div class="skill-tile" title="Node.js"><i class="fa-brands fa-node-js" aria-hidden="true"></i><span>Node.js</span></div></li>
-          <li><div class="skill-tile" title="Laravel"><i class="fa-brands fa-laravel" aria-hidden="true"></i><span>Laravel</span></div></li>
-          <li><div class="skill-tile" title="PHP"><i class="fa-brands fa-php" aria-hidden="true"></i><span>PHP</span></div></li>
-          <li><div class="skill-tile" title="PostgreSQL"><i class="fa-solid fa-database" aria-hidden="true"></i><span>PostgreSQL</span></div></li>
-          <li><div class="skill-tile" title="CI / CD"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>CI / CD</span></div></li>
-          <li><div class="skill-tile" title="Git"><i class="fa-brands fa-git-alt" aria-hidden="true"></i><span>Git</span></div></li>
-          <li><div class="skill-tile" title="Docker"><i class="fa-brands fa-docker" aria-hidden="true"></i><span>Docker</span></div></li>
-          <li><div class="skill-tile" title="MongoDB"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span>MongoDB</span></div></li>
-          <li><div class="skill-tile" title="HTML5"><i class="fa-brands fa-html5" aria-hidden="true"></i><span>HTML5</span></div></li>
-          <li><div class="skill-tile" title="CSS3"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i><span>CSS3</span></div></li>
-          <li><div class="skill-tile" title="JavaScript"><i class="fa-brands fa-js" aria-hidden="true"></i><span>JavaScript</span></div></li>
-          <li><div class="skill-tile" title="React"><i class="fa-brands fa-react" aria-hidden="true"></i><span>React</span></div></li>
-          <li><div class="skill-tile" title="Java"><i class="fa-brands fa-java" aria-hidden="true"></i><span>Java</span></div></li>
-          <li><div class="skill-tile" title="MySQL"><i class="fa-solid fa-database" aria-hidden="true"></i><span>MySQL</span></div></li>
-          <li><div class="skill-tile" title="Jest"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>Jest</span></div></li>
-          <li><div class="skill-tile" title="AWS"><i class="fa-brands fa-aws" aria-hidden="true"></i><span>AWS</span></div></li>
-          <li><div class="skill-tile" title="Python"><i class="fa-brands fa-python" aria-hidden="true"></i><span>Python</span></div></li>
-        </ul>
+        <div class="space-y-8">
+        <div class="shelf-ai p-6 md:p-7 rounded-[1.5rem] reveal">
+          <div class="flex items-baseline justify-between gap-3 flex-wrap">
+            <h3 class="font-script text-4xl text-teal-700 dark:text-mint-200 leading-none">AI & Agents</h3>
+            <span class="font-kalam text-sm text-teal-700/70 dark:text-mint-200/70">where most of my days go</span>
+          </div>
+          <ul class="mt-4 flex flex-wrap gap-2.5">
+            <li><span class="kit"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>LangGraph</span></li>
+            <li><span class="kit"><i class="fa-solid fa-robot" aria-hidden="true"></i>LLMs · Claude · OpenAI</span></li>
+            <li><span class="kit"><i class="fa-solid fa-plug" aria-hidden="true"></i>MCP</span></li>
+            <li><span class="kit"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Evals & guardrails</span></li>
+            <li><span class="kit"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Databricks · MLflow</span></li>
+            <li><span class="kit"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>Vector search</span></li>
+          </ul>
+        </div>
+          <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-1 reveal">
+          <div class="flex items-baseline justify-between gap-3 flex-wrap">
+            <h3 class="font-script text-3xl text-teal-700 dark:text-mint-200 leading-none">Backend</h3>
+            <span class="font-kalam text-sm text-teal-700/70 dark:text-mint-200/70">home turf</span>
+          </div>
+          <ul class="mt-4 flex flex-wrap gap-2.5">
+            <li><span class="kit"><i class="fa-brands fa-python" aria-hidden="true"></i>Python</span></li>
+            <li><span class="kit"><i class="fa-solid fa-cubes" aria-hidden="true"></i>Django</span></li>
+            <li><span class="kit"><i class="fa-solid fa-bolt" aria-hidden="true"></i>FastAPI</span></li>
+            <li><span class="kit"><i class="fa-brands fa-node-js" aria-hidden="true"></i>Node.js</span></li>
+            <li><span class="kit"><i class="fa-solid fa-feather" aria-hidden="true"></i>NestJS</span></li>
+            <li><span class="kit"><i class="fa-brands fa-laravel" aria-hidden="true"></i>Laravel / PHP</span></li>
+          </ul>
+        </div>
+        <div class="p-1 reveal">
+          <div class="flex items-baseline justify-between gap-3 flex-wrap">
+            <h3 class="font-script text-3xl text-teal-700 dark:text-mint-200 leading-none">Data & Cloud</h3>
+            <span class="font-kalam text-sm text-teal-700/70 dark:text-mint-200/70">where it lives</span>
+          </div>
+          <ul class="mt-4 flex flex-wrap gap-2.5">
+            <li><span class="kit"><i class="fa-solid fa-database" aria-hidden="true"></i>PostgreSQL</span></li>
+            <li><span class="kit"><i class="fa-solid fa-database" aria-hidden="true"></i>MySQL</span></li>
+            <li><span class="kit"><i class="fa-solid fa-leaf" aria-hidden="true"></i>MongoDB</span></li>
+            <li><span class="kit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Elasticsearch</span></li>
+            <li><span class="kit"><i class="fa-brands fa-aws" aria-hidden="true"></i>AWS</span></li>
+            <li><span class="kit"><i class="fa-brands fa-google" aria-hidden="true"></i>Google Cloud</span></li>
+            <li><span class="kit"><i class="fa-brands fa-microsoft" aria-hidden="true"></i>Azure</span></li>
+          </ul>
+        </div>
+        <div class="p-1 reveal">
+          <div class="flex items-baseline justify-between gap-3 flex-wrap">
+            <h3 class="font-script text-3xl text-teal-700 dark:text-mint-200 leading-none">Front & Quality</h3>
+            <span class="font-kalam text-sm text-teal-700/70 dark:text-mint-200/70">how it ships</span>
+          </div>
+          <ul class="mt-4 flex flex-wrap gap-2.5">
+            <li><span class="kit"><i class="fa-brands fa-react" aria-hidden="true"></i>React · Next.js</span></li>
+            <li><span class="kit"><i class="fa-brands fa-js" aria-hidden="true"></i>TypeScript</span></li>
+            <li><span class="kit"><i class="fa-solid fa-flask" aria-hidden="true"></i>Jest · TDD</span></li>
+            <li><span class="kit"><i class="fa-brands fa-docker" aria-hidden="true"></i>Docker</span></li>
+            <li><span class="kit"><i class="fa-solid fa-rotate" aria-hidden="true"></i>CI / CD</span></li>
+          </ul>
+        </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -817,18 +1091,18 @@
     <!-- ========== CONTACT ========== -->
     <section id="contact" class="section">
       <div class="max-w-5xl mx-auto px-5 md:px-6">
-        <header class="max-w-prose mx-auto text-center mb-10">
+        <header class="max-w-prose mx-auto text-center mb-10 reveal">
           <p class="font-script text-2xl text-mint-600 dark:text-mint-300">come say hi —</p>
           <h2 class="font-script text-5xl md:text-6xl text-teal-700 dark:text-mint-200 leading-none">Let's chat.</h2>
           <p class="mt-3 text-base text-teal-700/80 dark:text-mint-100/80">
-            I'm <strong class="font-semibold">available for new opportunities</strong>.
-            Drop a line below or pick your favourite channel.
+            Hiring for a lead role, or building an AI feature that has to be <em>right</em>, not just impressive?
+            Drop a line. I reply to everything.
           </p>
         </header>
 
         <div class="grid md:grid-cols-5 gap-6">
           <!-- Contact info -->
-          <aside class="md:col-span-2 card p-6 md:p-7 space-y-5" aria-label="Contact details">
+          <aside class="md:col-span-2 card p-6 md:p-7 space-y-5 reveal" aria-label="Contact details">
             <div>
               <h3 class="font-script text-3xl text-teal-700 dark:text-mint-200 leading-none">Find me here.</h3>
               <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-mint-100 dark:bg-forest-700 border border-mint-200 dark:border-forest-600">
@@ -857,7 +1131,7 @@
               </span>
             </a>
 
-            <div class="flex items-start gap-3 px-2 py-1.5">
+            <div class="flex items-start gap-3 -mx-2 px-2 py-1.5">
               <span class="w-10 h-10 rounded-full bg-mint-100 dark:bg-forest-700 flex items-center justify-center text-teal-700 dark:text-mint-200 shrink-0">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
               </span>
@@ -869,7 +1143,7 @@
 
             <div class="pt-4 border-t border-mint-200 dark:border-forest-700">
               <p class="text-xs font-bold uppercase tracking-wide text-mint-600 dark:text-mint-300 mb-3">Elsewhere</p>
-              <div class="flex gap-2.5">
+              <div class="flex flex-wrap gap-2.5">
                 <a href="https://github.com/rafat69ahmed" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)" class="social-pill">
                   <i class="fa-brands fa-github text-lg" aria-hidden="true"></i>
                   <span>GitHub</span>
@@ -887,14 +1161,14 @@
           </aside>
 
           <!-- Form -->
-          <form id="contactForm" novalidate class="md:col-span-3 card p-6 space-y-5" aria-label="Contact form">
+          <form id="contactForm" novalidate class="md:col-span-3 card p-6 space-y-5 reveal reveal-d1" aria-label="Contact form">
             <div>
               <label for="cf-name" class="block text-sm font-bold text-teal-800 dark:text-mint-100 mb-1.5">
                 Your name <span aria-hidden="true" class="text-coral-500">*</span>
               </label>
               <input id="cf-name" name="name" type="text" required autocomplete="name"
                      class="field" aria-describedby="err-name"
-                     placeholder="e.g. Ada Lovelace" />
+                     placeholder="Your name" />
               <p id="err-name" class="text-sm text-coral-500 mt-1.5 hidden" role="alert"></p>
             </div>
 
@@ -904,7 +1178,7 @@
               </label>
               <input id="cf-email" name="email" type="email" required autocomplete="email"
                      class="field" aria-describedby="hint-email err-email"
-                     placeholder="you@somewhere.nice" />
+                     placeholder="you@company.com" />
               <p id="hint-email" class="text-xs text-teal-700/70 dark:text-mint-200/70 mt-1.5">I'll only use this to reply — promise.</p>
               <p id="err-email" class="text-sm text-coral-500 mt-1.5 hidden" role="alert"></p>
             </div>
@@ -932,11 +1206,13 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               Send the note
             </button>
+            <p class="text-xs text-teal-700/70 dark:text-mint-200/70 -mt-2">Opens your mail app with everything filled in.</p>
 
             <div id="cf-success" role="status" aria-live="polite"
                  class="hidden p-4 rounded-2xl bg-mint-100 dark:bg-forest-700 border border-mint-300 dark:border-mint-700">
-              <p class="font-script text-2xl text-mint-600 dark:text-mint-200 leading-none">Thank you — note sent!</p>
-              <p class="text-sm mt-1">I'll get back to you as soon as I'm able. Have a lovely one.</p>
+              <p class="font-script text-2xl text-mint-600 dark:text-mint-200 leading-none">Almost there!</p>
+              <p class="text-sm mt-1">Your mail app should have opened with the note ready. Hit send there and I'll get back to you soon.
+                Nothing opened? Write to <a class="font-bold underline" href="mailto:rafatahmedorik@gmail.com">rafatahmedorik@gmail.com</a>.</p>
             </div>
           </form>
         </div>
@@ -959,18 +1235,17 @@
       </div>
 
       <p class="font-script text-3xl text-teal-700 dark:text-mint-200 leading-none text-center">— made with care —</p>
+      <p class="font-kalam text-sm text-center mt-2 text-teal-700/70 dark:text-mint-200/70">currently: building agents at TechJays</p>
 
       <!-- Quick nav links -->
       <nav aria-label="Footer navigation" class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-semibold text-teal-700 dark:text-mint-200">
-        <a href="#home" class="hover:text-coral-500 transition-colors">Hello</a>
+                <a href="#about" class="hover:text-coral-500 transition-colors">About</a>
         <span aria-hidden="true" class="text-mint-400">·</span>
-        <a href="#about" class="hover:text-coral-500 transition-colors">A short story</a>
+        <a href="#work" class="hover:text-coral-500 transition-colors">Work</a>
         <span aria-hidden="true" class="text-mint-400">·</span>
-        <a href="#work" class="hover:text-coral-500 transition-colors">What I do</a>
+        <a href="#projects" class="hover:text-coral-500 transition-colors">Projects</a>
         <span aria-hidden="true" class="text-mint-400">·</span>
-        <a href="#projects" class="hover:text-coral-500 transition-colors">Things I built</a>
-        <span aria-hidden="true" class="text-mint-400">·</span>
-        <a href="#skills" class="hover:text-coral-500 transition-colors">Tools I love</a>
+        <a href="#skills" class="hover:text-coral-500 transition-colors">Toolkit</a>
         <span aria-hidden="true" class="text-mint-400">·</span>
         <a href="#contact" class="hover:text-coral-500 transition-colors">Let's chat</a>
       </nav>
@@ -993,7 +1268,7 @@
 
       <!-- Fine print -->
       <div class="mt-8 pt-6 border-t border-mint-200 dark:border-forest-700 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-teal-700/70 dark:text-mint-100/70">
-        <p>&copy; <span id="year">2025</span> Rafat Ahmed · Built with cream, mint, and a lot of coffee.</p>
+        <p>&copy; <span id="year">2026</span> Rafat Ahmed</p>
         <p>
           <a href="https://rafatahmed.xyz" class="font-semibold hover:text-coral-500 transition-colors">rafatahmed.xyz</a>
           <span aria-hidden="true" class="mx-2">·</span>
@@ -1017,15 +1292,12 @@
       const sun = document.getElementById('themeIconSun');
       const moon = document.getElementById('themeIconMoon');
 
-      const stored = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const initialDark = stored ? stored === 'dark' : prefersDark;
-      apply(initialDark);
+      apply(root.classList.contains('dark'));
 
       btn.addEventListener('click', () => {
         const isDark = !root.classList.contains('dark');
         apply(isDark);
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
       });
 
       function apply(isDark) {
@@ -1159,20 +1431,63 @@
         e.preventDefault();
         if (!validate()) return;
 
-        // Pretend send
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const orig = submitBtn.innerHTML;
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="animate-spin"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" /></svg> Sending…';
-        setTimeout(() => {
-          form.reset();
-          success.classList.remove('hidden');
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = orig;
-          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          setTimeout(() => success.classList.add('hidden'), 6000);
-        }, 800);
+        // Hand off to the visitor's mail app, prefilled
+        const subj = document.getElementById('cf-subject').value.trim() || ('Hello from ' + fields.name.value.trim());
+        const body = fields.message.value.trim() + '\n\n— ' + fields.name.value.trim() + ' (' + fields.email.value.trim() + ')';
+        window.location.href = 'mailto:rafatahmedorik@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+        success.classList.remove('hidden');
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
+    })();
+
+    // ----- Reveal on scroll, stat count-up, agent trace -----
+    (function () {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fmt = n => n.toLocaleString('en-US');
+
+      function countUp(el) {
+        const target = +el.dataset.count, suffix = el.dataset.suffix || '';
+        if (reduce) { el.textContent = fmt(target) + suffix; return; }
+        const t0 = performance.now(), dur = 1300;
+        (function tick(t) {
+          const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = fmt(Math.round(target * e)) + suffix;
+          if (k < 1) requestAnimationFrame(tick);
+        })(t0);
+      }
+
+      function playTrace(box) {
+        const lines = box.querySelectorAll('.term-line');
+        if (reduce) { lines.forEach(l => l.classList.add('on')); return; }
+        lines.forEach((l, i) => setTimeout(() => l.classList.add('on'), 150 + i * 260));
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+        document.querySelectorAll('.term-line').forEach(l => l.classList.add('on'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          if (el.classList.contains('reveal')) el.classList.add('in');
+          if (el.dataset.count) countUp(el);
+          if (el.id === 'agentTrace') playTrace(el);
+          io.unobserve(el);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal, [data-count], #agentTrace').forEach(el => io.observe(el));
+    })();
+
+    // ----- Keep the floating back-to-top button off the contact form on small screens -----
+    (function () {
+      const btn = document.getElementById('toTop');
+      const contact = document.getElementById('contact');
+      const small = window.matchMedia('(max-width: 767px)');
+      new IntersectionObserver(([e]) => {
+        btn.style.visibility = (small.matches && e.isIntersecting) ? 'hidden' : '';
+      }, { threshold: 0.05 }).observe(contact);
     })();
   </script>
 </body>
